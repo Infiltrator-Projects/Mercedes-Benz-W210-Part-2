@@ -4,6 +4,14 @@
 
 ![Mercedes-Benz W210 · Part 2](previewimage.png)
 
+## History
+
+The **S210** joined the E-Class range in 1996. From the front it shared the saloon’s four oval headlamps. Behind the rear doors, a long roof and upright tailgate enclosed a luggage compartment that could expand to 1,975 litres with the rear seats folded.
+
+Mercedes-Benz fitted automatic rear level control as standard. An optional rear-facing bench folded into the luggage compartment, giving families an extra pair of seats when needed. These were familiar ideas from earlier Mercedes-Benz estates, now carried into a wider and more spacious body.
+
+The arrival of the E 280 and E 320 4MATIC gave estate owners permanent all-wheel drive. A particularly unusual member of the range was the E 55 AMG. Its 5.4-litre V8 shared the same practical five-door layout as the diesel estates, making it possible to carry a family and their luggage at the pace of a contemporary high-performance saloon.
+
 ## Installation
 
 1. [Download 900001210.zip](https://github.com/Infiltrator-Projects/Mercedes-Benz-W210-Part-2/raw/refs/heads/main/production/900001210.zip).
