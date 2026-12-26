@@ -16,7 +16,9 @@ def assemble(p,far):
   return T-(.077 if vintage else .099)*taper*taper+flare+interp(y,[floor0,.32,.48,.63,.81,1.14],[-.085,-.041,-.016,0,-.014,-.061])
  def crown(s,t):
   bead=.008*math.exp(-((abs(t)-.747)/.047)**2)
-  return h(s)+(.045 if vintage else .051)*(1-t*t)-bead
+  run=max(0.,1-(s-f)/.40)
+  rounding=.033*run*run+.014*abs(t)**8
+  return h(s)+(.045 if vintage else .043)*(1-t*t)-bead-rounding*(1-abs(t)**10)
  def uvside(d,s,y):return (s/L if d==1 else 1-s/L,1-min(.985,y/(1.045*p.roof)))
  span=1.184*r
  def bottom(s):
@@ -43,7 +45,7 @@ def assemble(p,far):
  for u,v in [(f,A-span),(A+span,Z-span),(Z+span,e)]:
   patch('underside',[u,v],S,lambda s,t:((2*t-1)*width(s,floor0),floor0,s),(0,-1,0),lambda s,t:((s-u)/(v-u),t))
  for nm,u,v in [('bonnet',f,B),('boot',C,e)]:
-  pts=sorted(set([u,v]+[s for s in ss if u<s<v]+([] if far else list(lin(u,v,8)))))
+  pts=sorted(set([u,v]+[s for s in ss if u<s<v]+([u+.14] if far else list(lin(u,v,11))+[u+.035,u+.09,u+.17])))
   def surf(s,t):return t*width(s,h(s)),crown(s,t),s
   patch(nm,pts,[-1,-.73,0,.73,1] if far else [-1,-.94,-.8,-.747,-.708,-.52,-.3,0,.3,.52,.708,.747,.8,.94,1],surf,(0,1,0),lambda s,t:((s-u)/(v-u),.5+.498*t))
   if not far and nm=='bonnet':
@@ -153,6 +155,27 @@ def trim(p,far,T,f,e,width):
    for offset,wide,tall in [(-.169,.171,.162),(.055,.240,.216)]:
     dome('lamps',d*(lx+offset),ly+offset*.19,min(lz+.008,f-.028),wide,tall,1,d,'round',.084)
    dome('guard',d*bx,by-.072,f-.026,.058,.053,1,d,'round')
+  elif p.f in (126,140,201,202):
+   # Broad European lamp unit, a separate corner lens and fluted glass.
+   start=p.gw*.5+.013
+   outer=min(bx-.026,T-.122)
+   ht={126:.197,140:.193,201:.181,202:.186}[p.f]
+   base=min(f-.026,lz+.006)
+   def lens(u,v):
+    t=start+(outer-start)*u
+    b=.010*(2*v-1)**6*(1-2*u)
+    edge=(.033 if p.f==202 else .013)*u*u
+    return d*(t+b),ly+(.5-v)*ht+edge*(1-v),base+.044*u**2-.012*sin(pi*v)-.005*sin(pi*u)
+   dome('black',d*(start+outer)*.5,ly,base+.029,outer-start+.021,ht+.017,1,d,'plain',.093,.002)
+   patch('square',seq(15,6),seq(6,3),lens,(0,0,-1),lambda u,v:(.12+.51*u,.018+.138*v))
+   if not far:
+    for p0 in [0,.365,1]:
+     pipe('silver' if p0!=.365 else 'chrome',[lens(p0,v) for v in lin(.02,.98,5)],.0041)
+    for v0 in (0,1):pipe('silver',[lens(u,v0) for u in lin(0,1,10)],.0037)
+    for a0 in range(1,23):
+     u0=a0/23
+     pipe('square',[lens(u0,v) for v in lin(.04,.96,4)],.00115,(0,0,1),4)
+   patch('square',seq(8,4),seq(5,3),lambda u,v:(d*(outer+(T-.046-outer)*sin(1.37*u)),ly+(.5-v)*ht*(1-.16*u),base+.044+.112*u**1.65-.011*sin(pi*v)),(d*.65,0,-.76),lambda u,v:(.898+.086*u,v))
   elif p.f in (114,115):
    dome('lamps',d*lx,ly+.014,lz+.007,.223,.362,1,d,'plain')
    dome('guard',d*lx,ly+.157,lz-.004,.177,.055,1,d)

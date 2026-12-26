@@ -14,8 +14,8 @@ The arrival of the E 280 and E 320 4MATIC gave estate owners permanent all-wheel
 
 ## Installation
 
-1. [Download 900001210.zip](https://github.com/Infiltrator-Projects/Mercedes-Benz-W210-Part-2/raw/refs/heads/main/production/900001210.zip).
-2. Extract the ZIP into `SovietRepublic/media_soviet/workshop_wip/`.
+1. [Download 900001210.tar.xz](https://github.com/Infiltrator-Projects/Mercedes-Benz-W210-Part-2/raw/refs/heads/main/production/900001210.tar.xz).
+2. Extract the archive into `SovietRepublic/media_soviet/workshop_wip/`.
 3. Check that the file is at `workshop_wip/900001210/workshopconfig.ini`.
 
 ## Vehicles
